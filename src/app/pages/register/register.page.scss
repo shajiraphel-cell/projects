@@ -1,0 +1,19 @@
+.header-gradient {
+  --background: linear-gradient(135deg, #ff4e50, #f9d423);
+  color: white;
+}
+
+.progress-container {
+  height: 4px;
+  background: #e0e0e0;
+}
+
+.progress-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #ff4e50, #f9d423);
+  transition: width 0.3s ease;
+}
+
+ion-footer {
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}

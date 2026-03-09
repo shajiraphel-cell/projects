@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Profiles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card *ngFor="let profile of profiles">
+    <ion-card-header>
+      <ion-card-title>{{ profile.name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Age: {{ profile.age }} <br>
+      Profession: {{ profile.profession }} <br>
+      Location: {{ profile.location }}
+    </ion-card-content>
+  </ion-card>
+</ion-content>

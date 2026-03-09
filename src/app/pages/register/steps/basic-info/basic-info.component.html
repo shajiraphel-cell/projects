@@ -1,0 +1,63 @@
+<div class="step-container">
+
+  <h2 class="step-title">Basic Information</h2>
+<div [formGroup]="form">
+  <!-- Profile For -->
+  <ion-item>
+    <ion-label>Profile Created For</ion-label>
+    <ion-select formControlName="profileFor" interface="popover">
+      <ion-select-option value="self">Self</ion-select-option>
+      <ion-select-option value="son">Son</ion-select-option>
+      <ion-select-option value="daughter">Daughter</ion-select-option>
+      <ion-select-option value="brother">Brother</ion-select-option>
+      <ion-select-option value="sister">Sister</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['profileFor'].touched && f['profileFor'].invalid">
+    <small>Profile For is required</small>
+  </ion-text>
+
+  <!-- Full Name -->
+  <ion-item>
+    <ion-label position="floating">Full Name</ion-label>
+    <ion-input type="text" formControlName="fullName"></ion-input>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['fullName'].touched && f['fullName'].invalid">
+    <small>Full Name is required</small>
+  </ion-text>
+
+  <!-- Gender -->
+  <div class="gender-container">
+    <label class="field-label">Gender</label>
+    <ion-segment formControlName="gender">
+      <ion-segment-button value="male">
+        <ion-label>Male</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="female">
+        <ion-label>Female</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+  <ion-text color="danger" *ngIf="f['gender'].touched && f['gender'].invalid">
+    <small>Gender is required</small>
+  </ion-text>
+
+  <!-- Date of Birth -->
+  <ion-item>
+    <ion-label>Date of Birth</ion-label>
+    <ion-datetime
+      presentation="date"
+      formControlName="dob"
+      [max]="today">
+    </ion-datetime>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['dob'].touched && f['dob'].invalid">
+    <small>Date of Birth is required</small>
+  </ion-text>
+
+  <!-- Age Display -->
+  <div *ngIf="age !== null" class="age-display">
+    Age: <strong>{{ age }} years</strong>
+  </div>
+</div>
+</div>

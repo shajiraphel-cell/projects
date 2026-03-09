@@ -1,0 +1,31 @@
+.step-container {
+  padding: 16px;
+  text-align: center;
+}
+
+.step-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.image-wrapper {
+  margin-bottom: 20px;
+}
+
+.image-wrapper img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff4e50;
+  margin-bottom: 10px;
+}
+
+.button-group ion-button {
+  margin-bottom: 10px;
+}
+
+.web-upload {
+  margin-top: 15px;
+}

@@ -1,0 +1,86 @@
+<div class="step-container">
+
+  <h2 class="step-title">Personal Details</h2>
+
+  <!-- Religion -->
+  <ion-item>
+    <ion-label>Religion</ion-label>
+    <ion-select formControlName="religion" interface="popover">
+      <ion-select-option value="hindu">Hindu</ion-select-option>
+      <ion-select-option value="muslim">Muslim</ion-select-option>
+      <ion-select-option value="christian">Christian</ion-select-option>
+      <ion-select-option value="sikh">Sikh</ion-select-option>
+      <ion-select-option value="jain">Jain</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['religion'].touched && f['religion'].invalid">
+    <small>Religion is required</small>
+  </ion-text>
+
+  <!-- Caste -->
+  <ion-item>
+    <ion-label position="floating">Caste</ion-label>
+    <ion-input type="text" formControlName="caste"></ion-input>
+  </ion-item>
+
+  <!-- Mother Tongue -->
+  <ion-item>
+    <ion-label>Mother Tongue</ion-label>
+    <ion-select formControlName="motherTongue" interface="popover">
+      <ion-select-option value="tamil">Tamil</ion-select-option>
+      <ion-select-option value="hindi">Hindi</ion-select-option>
+      <ion-select-option value="telugu">Telugu</ion-select-option>
+      <ion-select-option value="kannada">Kannada</ion-select-option>
+      <ion-select-option value="malayalam">Malayalam</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['motherTongue'].touched && f['motherTongue'].invalid">
+    <small>Mother Tongue is required</small>
+  </ion-text>
+
+  <!-- Height -->
+  <ion-item>
+    <ion-label>Height</ion-label>
+    <ion-select formControlName="height" interface="popover">
+      <ion-select-option value="5.0">5'0"</ion-select-option>
+      <ion-select-option value="5.2">5'2"</ion-select-option>
+      <ion-select-option value="5.4">5'4"</ion-select-option>
+      <ion-select-option value="5.6">5'6"</ion-select-option>
+      <ion-select-option value="5.8">5'8"</ion-select-option>
+      <ion-select-option value="6.0">6'0"</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['height'].touched && f['height'].invalid">
+    <small>Height is required</small>
+  </ion-text>
+
+  <!-- Marital Status -->
+  <ion-item>
+    <ion-label>Marital Status</ion-label>
+    <ion-select formControlName="maritalStatus" interface="popover">
+      <ion-select-option value="never-married">Never Married</ion-select-option>
+      <ion-select-option value="divorced">Divorced</ion-select-option>
+      <ion-select-option value="widowed">Widowed</ion-select-option>
+      <ion-select-option value="separated">Separated</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['maritalStatus'].touched && f['maritalStatus'].invalid">
+    <small>Marital Status is required</small>
+  </ion-text>
+
+  <!-- Education -->
+  <ion-item>
+    <ion-label position="floating">Education</ion-label>
+    <ion-input type="text" formControlName="education"></ion-input>
+  </ion-item>
+
+  <!-- Occupation -->
+  <ion-item>
+    <ion-label position="floating">Occupation</ion-label>
+    <ion-input type="text" formControlName="occupation"></ion-input>
+  </ion-item>
+
+</div>
+<p>
+  personal-info works!
+</p>

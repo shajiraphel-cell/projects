@@ -1,0 +1,386 @@
+<ion-header [translucent]="true">
+<ion-toolbar color="light" class="pagesize">
+    <ion-title></ion-title>
+    <ion-title (click)="backAction()" class="pagesize">
+      Matrimonial Registration
+    </ion-title>
+    <ion-buttons slot="start">  
+      <ion-menu-button color="dark" autoHide="false"></ion-menu-button>   
+    </ion-buttons>  
+    <ion-buttons slot="end" >
+      <ion-button (click)="backAction()" color="primary" class="pagesize">Home</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end" >
+      <ion-button (click)="logoutAction()" color="dark" class="pagesize">Log out</ion-button>
+    </ion-buttons>
+       
+  </ion-toolbar>
+</ion-header>
+<ion-content class="pagesize">
+<ion-grid>
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <ion-accordion-group>
+    <ion-accordion value="basic">
+      <ion-item slot="header" color="light">
+        <ion-label>Basic Information</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Profile Created For:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-select formControlName="profileFor" interface="popover">
+      <ion-select-option value="self">Self</ion-select-option>
+      <ion-select-option value="son">Son</ion-select-option>
+      <ion-select-option value="daughter">Daughter</ion-select-option>
+      <ion-select-option value="brother">Brother</ion-select-option>
+      <ion-select-option value="sister">Sister</ion-select-option>
+    </ion-select>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['profileFor']?.touched && f['profileFor'].invalid">
+    <small>Profile For is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+        
+
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Full Name:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-input type="text" formControlName="fullName"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['fullName']?.touched && f['fullName'].invalid">
+    <small>Full Name is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+        
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Gender:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <div class="gender-container">
+    <label class="field-label">Gender</label>
+    <ion-segment formControlName="gender">
+      <ion-segment-button value="male">
+        <ion-label>Male</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="female">
+        <ion-label>Female</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['gender']?.touched && f['gender'].invalid">
+    <small>Gender is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+
+  
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Date of Birth:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+     <ion-input
+            value="{{ dob | date: 'dd.MM.yyyy' }}"
+            id="dob"
+            class="ion-text-end"
+           
+          ></ion-input>
+          <ion-popover trigger="dob" size="cover" id="popover-bottom" >
+            <ng-template>
+              <ion-datetime
+                presentation="dob"
+                [(ngModel)]="dob"
+                locale="en-US" 
+                #popoverDatetime2             
+             
+                (ngModelChange)="dateChanged(popoverDatetime2);popoverDatetime2.confirm(true);"
+               
+              ></ion-datetime>
+            </ng-template>
+          </ion-popover>
+          <!--[max]="maxdate"--> 
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['dob']?.touched && f['dob'].invalid">
+    <small>DOB is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>   
+    </div>
+    </ion-accordion>
+
+    <!-- Personal information-->
+  
+      <ion-accordion value="personal">
+      <ion-item slot="header" color="light">
+        <ion-label>Personal Information</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Religion:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-select formControlName="religion" interface="popover">
+      <ion-select-option value="hindu">Hindu</ion-select-option>
+      <ion-select-option value="muslim">Muslim</ion-select-option>
+      <ion-select-option value="christian">Christian</ion-select-option>
+      <ion-select-option value="sikh">Sikh</ion-select-option>
+      <ion-select-option value="jain">Jain</ion-select-option>
+    </ion-select>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['religion'].touched && f['religion'].invalid">
+    <small>Religion is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+        
+
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Caste:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+     <ion-input type="text" formControlName="caste"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['caste']?.touched && f['caste'].invalid">
+    <small>Caste is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+        
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Marital Status:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-select formControlName="maritalStatus" interface="popover">
+      <ion-select-option value="never-married">Never Married</ion-select-option>
+      <ion-select-option value="divorced">Divorced</ion-select-option>
+      <ion-select-option value="widowed">Widowed</ion-select-option>
+      <ion-select-option value="separated">Separated</ion-select-option>
+    </ion-select>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['maritalStatus']?.touched && f['maritalStatus'].invalid">
+    <small>Marital Status is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+
+    <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Education:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+     <ion-input type="text" formControlName="education"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['education']?.touched && f['education'].invalid">
+    <small>Education is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+
+ <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Occupation:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+     <ion-input type="text" formControlName="occupation"></ion-input>
+    </ion-item>
+   
+  </ion-col>
+  </ion-row>
+ 
+    </div>
+    </ion-accordion>
+  
+     <!-- Contact information-->
+
+     <ion-accordion value="contact">
+      <ion-item slot="header" color="light">
+        <ion-label>Contact & Security Information</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+
+       <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Email Address:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['email']?.touched && f['email'].invalid">
+    <small>Email Address is required</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+
+
+  <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Mobile Number:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-input type="tel" formControlName="mobile"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['mobile']?.touched && f['mobile'].invalid">
+    <small>Enter 10-digit mobile number</small>
+  </ion-text>
+  </ion-col>
+  </ion-row>
+
+<ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Password:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="f['password']?.touched && f['password'].invalid">
+    <small>Enter 10-digit mobile number</small>
+  </ion-text>
+   <!-- Password Strength -->
+  <div *ngIf="passwordStrength" class="strength-container">
+    <ion-text [color]="strengthColor">
+      <small>Password Strength: {{ passwordStrength }}</small>
+    </ion-text>
+  </div>
+  </ion-col>
+  </ion-row>
+
+<ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+        <ion-label  style="text-align: left;" class="pagesize">Confirm Password:</ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    
+    <ion-item class="pagesize">
+      
+    <ion-input type="password" formControlName="confirmPassword"></ion-input>
+    </ion-item>
+    <ion-text color="danger"
+    *ngIf="f['confirmPassword'].touched && f['confirmPassword'].errors?.['mismatch']">
+    <small>Passwords do not match</small>
+  </ion-text>
+
+  </ion-col>
+  </ion-row>
+
+    </div>
+    </ion-accordion>
+
+    <!-- Photo Upload-->
+
+    <!-- Submit-->
+     <div class="ion-padding" slot="content">
+
+       <ion-row style="font-size: 1rem;"  >
+    <ion-col col-auto size="4.5"  >
+      <ion-item >
+       <ion-label  style="text-align: left;" class="pagesize"> 
+        <ion-input type="checkbox" formControlName="terms"></ion-input>
+        I agree to terms
+        </ion-label>
+    
+      </ion-item>
+    </ion-col>
+    <ion-col col-auto size="7.5"  style="text-align: center;" >
+    <ion-item class="pagesize"> 
+    </ion-item>
+    <ion-button (click)="onSubmit()" color="primary" class="pagesize" [disabled]="registerForm.invalid">Register</ion-button>
+ 
+  </ion-col>
+  </ion-row>
+
+
+    </div>
+  </ion-accordion-group>
+     </form>
+</ion-grid>
+</ion-content>
+      

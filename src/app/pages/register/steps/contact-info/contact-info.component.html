@@ -1,0 +1,49 @@
+<div class="step-container">
+
+  <h2 class="step-title">Contact & Security</h2>
+<div [formGroup]="form">
+  <!-- Email -->
+  <ion-item>
+    <ion-label position="floating">Email Address</ion-label>
+    <ion-input type="email" formControlName="email"></ion-input>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['email'].touched && f['email'].invalid">
+    <small>Enter a valid email</small>
+  </ion-text>
+
+  <!-- Mobile -->
+  <ion-item>
+    <ion-label position="floating">Mobile Number</ion-label>
+    <ion-input type="tel" formControlName="mobile"></ion-input>
+  </ion-item>
+  <ion-text color="danger" *ngIf="f['mobile'].touched && f['mobile'].invalid">
+    <small>Enter 10-digit mobile number</small>
+  </ion-text>
+
+  <!-- Password -->
+  <ion-item>
+    <ion-label position="floating">Password</ion-label>
+    <ion-input type="password" formControlName="password"></ion-input>
+  </ion-item>
+
+  <!-- Password Strength -->
+  <div *ngIf="passwordStrength" class="strength-container">
+    <ion-text [color]="strengthColor">
+      <small>Password Strength: {{ passwordStrength }}</small>
+    </ion-text>
+  </div>
+
+  <!-- Confirm Password -->
+  <ion-item>
+    <ion-label position="floating">Confirm Password</ion-label>
+    <ion-input type="password" formControlName="confirmPassword"></ion-input>
+  </ion-item>
+  <ion-text color="danger"
+    *ngIf="f['confirmPassword'].touched && f['confirmPassword'].errors?.['mismatch']">
+    <small>Passwords do not match</small>
+  </ion-text>
+</div>
+</div>
+<p>
+  contact-info works!
+</p>

@@ -1,0 +1,68 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Login</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <ion-item>
+        <ion-label position="floating"></ion-label>
+        <ion-input
+          type="email" formControlName="username" placeholder="Login Id" autocomplete="off"
+         >
+        </ion-input>
+      </ion-item>
+
+      <!-- Password -->
+      <ion-item class="ion-margin-top">
+        <ion-label position="floating"></ion-label>
+        <ion-input
+          [type]="showPassword ? 'text' : 'password'" formControlName="password"  placeholder="Password" autocomplete="off"
+         >
+        </ion-input>
+        <!-- Eye Toggle Button -->
+        <ion-icon
+          [name]="showPassword ? 'eye-off' : 'eye'"
+          slot="end"
+          class="password-toggle"
+          (click)="toggleShow()">
+        </ion-icon>
+      </ion-item>
+
+      <!-- Login Button -->
+      <ion-button
+        expand="block"
+        class="login-btn"
+        (click)="onSubmit()"
+        shape="round">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Login
+      </ion-button>
+
+      <!-- Register Link -->
+      <div class="ion-text-center ion-margin-top">
+        <ion-text>
+          Don't have an account?
+        </ion-text>
+        <ion-button
+          fill="clear"
+          size="small"
+          (click)="goToRegister()">
+          Register
+        </ion-button>
+      </div>
+</form>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

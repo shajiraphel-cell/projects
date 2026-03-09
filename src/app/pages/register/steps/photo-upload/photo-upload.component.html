@@ -1,0 +1,37 @@
+<div class="step-container">
+
+  <h2 class="step-title">Upload Profile Photo</h2>
+<div [formGroup]="form">
+  <!-- Image Preview -->
+  <div class="image-wrapper" *ngIf="imagePreview">
+    <img [src]="imagePreview" />
+    <ion-button size="small" color="danger" (click)="removePhoto()">
+      Remove
+    </ion-button>
+  </div>
+
+  <!-- Upload Buttons -->
+  <div class="button-group">
+    <ion-button expand="block" (click)="openCamera()">
+      📸 Take Photo
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" (click)="openGallery()">
+      🖼 Choose from Gallery
+    </ion-button>
+  </div>
+
+  <!-- Web File Input Fallback -->
+  <div class="web-upload">
+    <input type="file" accept="image/*" (change)="onFileSelected($event)">
+  </div>
+
+  <!-- Error -->
+  <ion-text color="danger" *ngIf="errorMessage">
+    <small>{{ errorMessage }}</small>
+  </ion-text>
+</div>
+</div>
+<p>
+  photo-upload works!
+</p>
